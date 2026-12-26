@@ -676,16 +676,20 @@ def reset_cache():
     failed_accounts.clear()
     return jsonify({"message": "All caches cleared"})
 
-@app.route('/', methods=['GET'])
-def root():
-    return jsonify({
-        "status": "online",
-        "version": OB_VERSION,
-        "app_version": APP_VERSION,
-        "failed_cached": len(failed_accounts),
-    })
+@app.route('/')
+def home():
+    return """
+    <!doctype html>
+    <html>
+    <head>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>FF Likes</title>
+    </head>
+    <body style="font-family:Arial;max-width:480px;margin:60px auto;padding:20px">
+      <h1>FF Likes</h1>
+      <p>Server online hai.</p>
+    </body>
+    </html>
+    """
 
 if __name__ == '__main__':
-    print(f"Server started — {OB_VERSION} | App {APP_VERSION}")
-    print(f"JWT API: {JWT_API_URLS}")
-    app.run(host='0.0.0.0', port=5001, debug=True, use_reloader=False)
